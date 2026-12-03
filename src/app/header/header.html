@@ -1,0 +1,58 @@
+<header>
+  <nav class="fixed inset-x-0 top-0 z-50 flex h-14 items-center justify-between bg-gray-100 px-4 shadow-sm">
+    <a routerLink="/" aria-label="Home" class="flex items-center gap-2">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" class="size-8">
+        <circle fill="#FF4500" cx="10" cy="10" r="10" />
+        <path
+          fill="#FFF"
+          d="M16.67,10A1.46,1.46,0,0,0,14.2,9a7.12,7.12,0,0,0-3.85-1.23L11,4.65,13.14,5.1a1,1,0,1,0,.13-0.61L10.82,4a0.31,0.31,0,0,0-.37.24L9.71,7.71a7.14,7.14,0,0,0-3.9,1.23A1.46,1.46,0,1,0,4.2,11.33a2.87,2.87,0,0,0,0,.44c0,2.24,2.61,4.06,5.83,4.06s5.83-1.82,5.83-4.06a2.87,2.87,0,0,0,0-.44A1.46,1.46,0,0,0,16.67,10Zm-10,1a1,1,0,1,1,1,1A1,1,0,0,1,6.67,11Zm5.81,2.75a3.84,3.84,0,0,1-2.47.77,3.84,3.84,0,0,1-2.47-.77,0.27,0.27,0,0,1,.38-0.38A3.27,3.27,0,0,0,10,14a3.28,3.28,0,0,0,2.09-.61A0.27,0.27,0,1,1,12.48,13.79Zm-0.18-1.71a1,1,0,1,1,1-1A1,1,0,0,1,12.29,12.08Z"
+        />
+      </svg>
+      <span class="text-lg font-semibold text-gray-800">Spring Reddit Clone</span>
+    </a>
+
+    @if (isLoggedIn) {
+      <div class="relative">
+        <button
+          type="button"
+          (click)="toggleMenu()"
+          class="flex items-center gap-2 rounded-md px-3 py-1.5 hover:bg-gray-200"
+        >
+          <img
+            class="size-6 rounded-full"
+            src="https://www.redditstatic.com/avatars/avatar_default_08_D4E815.png"
+            alt=""
+          />
+          <span class="text-sm font-medium">{{ username }}</span>
+        </button>
+
+        @if (menuOpen) {
+          <div class="fixed inset-0" (click)="closeMenu()"></div>
+          <div class="absolute right-0 mt-2 w-40 overflow-hidden rounded-md border border-gray-200 bg-white shadow-lg">
+            <button
+              type="button"
+              (click)="goToUserProfile(); closeMenu()"
+              class="block w-full px-4 py-2 text-left text-sm hover:bg-gray-100"
+            >
+              Profile
+            </button>
+            <button
+              type="button"
+              (click)="logout(); closeMenu()"
+              class="block w-full px-4 py-2 text-left text-sm hover:bg-gray-100"
+            >
+              Logout
+            </button>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="flex items-center gap-4 text-sm font-medium">
+        <a routerLink="/login" class="text-gray-700 hover:text-orange-600">Login</a>
+        <a routerLink="/sign-up" class="rounded-full bg-orange-600 px-4 py-1.5 text-white hover:bg-orange-700">
+          Sign up
+        </a>
+      </div>
+    }
+  </nav>
+</header>
