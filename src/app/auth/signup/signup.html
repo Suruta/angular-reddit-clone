@@ -1,0 +1,62 @@
+<section class="mx-auto mt-20 max-w-md px-4">
+  <div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+    <div class="border-b border-gray-200 bg-gray-50 px-6 py-4 text-center">
+      <h1 class="text-xl font-semibold text-gray-800">Register</h1>
+    </div>
+
+    <form [formGroup]="signupForm" (ngSubmit)="signup()" class="space-y-5 p-6">
+      <div>
+        <label for="email" class="mb-1 block text-sm font-medium text-gray-700">E-Mail Address</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          autofocus
+          class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
+        />
+        @if (email.invalid && email.touched) {
+          <p class="mt-1 text-sm text-red-600">Please provide a valid email</p>
+        }
+      </div>
+
+      <div>
+        <label for="username" class="mb-1 block text-sm font-medium text-gray-700">User Name</label>
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
+        />
+        @if (username.invalid && username.touched) {
+          <p class="mt-1 text-sm text-red-600">Please provide a valid username</p>
+        }
+      </div>
+
+      <div>
+        <label for="password" class="mb-1 block text-sm font-medium text-gray-700">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
+        />
+        @if (password.invalid && password.touched) {
+          <p class="mt-1 text-sm text-red-600">Please provide a valid password</p>
+        }
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button
+          type="submit"
+          class="rounded-full bg-orange-600 px-5 py-2 text-sm font-medium text-white hover:bg-orange-700"
+        >
+          Sign Up
+        </button>
+        <span class="text-sm text-gray-600">
+          Existing user?
+          <a routerLink="/login" class="font-medium text-orange-600 hover:underline">Log In</a>
+        </span>
+      </div>
+    </form>
+  </div>
+</section>
