@@ -9,4 +9,6 @@ export interface PostModel {
 	createdDate: Date;
 	subredditId: number;
 	subredditName: string;
+	downVote: boolean;
+	upVote: boolean;
 }

@@ -30,12 +30,11 @@
       <div class="flex items-center gap-3">
         <a role="button" class="cursor-pointer text-sm text-gray-600 hover:text-gray-900">
           <fa-icon [icon]="faComments"></fa-icon>
-          Comments ({{ post.commentCount }})
         </a>
         <button
           type="button"
           class="rounded bg-blue-600 px-3 py-1 text-sm text-white hover:bg-blue-700"
-          (click)="goToPost(post.id)"
+          (click)="goToPost(post.postId)"
         >
           Read Post
         </button>

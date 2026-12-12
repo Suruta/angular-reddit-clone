@@ -10,11 +10,11 @@
         <p class="text-sm text-red-600">Could not load subreddits.</p>
       } @else {
         <ul class="list-disc space-y-1 pl-6">
-          @for (subreddit of subreddits(); track subreddit.id) {
+          @for (subreddit of subreddits(); track subreddit.subredditId) {
             <li>
               <a
                 class="text-blue-600 hover:underline"
-                [routerLink]="['/view-subreddit', subreddit.id]"
+                [routerLink]="['/view-subreddit', subreddit.subredditId]"
               >
                 {{ subreddit.name }}
               </a>
