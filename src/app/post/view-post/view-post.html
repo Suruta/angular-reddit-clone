@@ -1,0 +1,78 @@
+<div class="container mx-auto px-4">
+  <hr class="my-4" />
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-12">
+    <div class="md:col-span-9">
+      @if (post.value(); as p) {
+        <article class="flex gap-3 rounded border border-gray-200 bg-white p-3">
+          <app-vote-button [post]="p"></app-vote-button>
+
+          <div class="min-w-0 flex-1">
+            <div class="text-xs text-gray-500">
+              <span class="font-bold text-black">{{ p.subredditName }}</span>
+              <span>
+                · Posted by
+                <a class="text-blue-600 hover:underline" [routerLink]="['/user', p.username]">
+                  {{ p.username }}
+                </a>
+              </span>
+            </div>
+
+            <hr class="my-2 border-gray-200" />
+
+            <h1 class="text-xl font-medium">
+              <a class="text-gray-900 hover:underline" [href]="p.url">{{ p.postName }}</a>
+            </h1>
+
+            <p class="mt-1 text-sm text-gray-700" [innerHtml]="p.description"></p>
+
+            <form [formGroup]="form" (ngSubmit)="postComment()" class="mt-6 space-y-2">
+              <textarea
+                formControlName="text"
+                rows="3"
+                placeholder="Your Thoughts?"
+                class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
+              ></textarea>
+              <div class="flex justify-end">
+                <button
+                  type="submit"
+                  [disabled]="form.invalid || submitting()"
+                  class="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  Comment
+                </button>
+              </div>
+              @if (errorMessage()) {
+                <p class="text-sm text-red-600">{{ errorMessage() }}</p>
+              }
+            </form>
+
+            <ul class="mt-6 divide-y divide-gray-200 border-t border-gray-200">
+              @for (comment of comments.value(); track $index) {
+                <li class="py-3">
+                  <div class="text-xs text-gray-500">
+                    <a class="font-bold text-blue-600 hover:underline" [routerLink]="['/user', comment.username]">
+                      {{ comment.username }}
+                    </a>
+                    ·
+                  </div>
+                  <p class="mt-1 text-sm font-semibold text-gray-900">{{ comment.text }}</p>
+                </li>
+              } @empty {
+                <li class="py-3 text-sm text-gray-500">No comments yet.</li>
+              }
+            </ul>
+          </div>
+        </article>
+      } @else if (post.error()) {
+        <p class="text-sm text-red-600">Could not load this post.</p>
+      } @else {
+        <p class="text-sm text-gray-500">Loading...</p>
+      }
+    </div>
+
+    <div class="md:col-span-3">
+      <app-side-bar></app-side-bar>
+      <app-subreddit-side-bar></app-subreddit-side-bar>
+    </div>
+  </div>
+</div>
