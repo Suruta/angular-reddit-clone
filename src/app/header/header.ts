@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouteReuseStrategy, RouterLink } from '@angular/router';
+import { Auth } from '../auth/shared/auth';
+import { faUser } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'app-header',
@@ -8,6 +10,10 @@ import { RouterLink } from '@angular/router';
   styleUrl: './header.css',
 })
 export class Header {
+  private readonly authService = inject(Auth);
+  private router = inject(Router);
+
+  faUser = faUser;
   isLoggedIn = false;
   username = '';
   menuOpen = false;
@@ -21,10 +27,12 @@ export class Header {
   }
 
   goToUserProfile() {
-    // TODO
+    this.router.navigateByUrl('/user-profile' + this.username);
   }
 
   logout() {
-    // TODO
+    this.authService.logout();
+    this.isLoggedIn = false;
+    this.router.navigateByUrl('');
   }
 }

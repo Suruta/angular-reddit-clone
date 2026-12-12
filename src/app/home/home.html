@@ -3,7 +3,11 @@
     <hr class="my-4" />
     <div class="grid grid-cols-1 gap-4 md:grid-cols-12">
       <div class="md:col-span-9">
-        @for (post of posts$; track post.postId) {}
+        <app-post-tile [posts]="posts"></app-post-tile>
+      </div>
+      <div class="md:col-span-3">
+        <app-side-bar></app-side-bar>
+        <app-subreddit-side-bar></app-subreddit-side-bar>
       </div>
     </div>
   </div>

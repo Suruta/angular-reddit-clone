@@ -1,1 +1,23 @@
-<p>vote-button works!</p>
+<div class="flex flex-col items-center gap-1 text-gray-500">
+  <button
+    type="button"
+    aria-label="Upvote"
+    class="rounded p-2 hover:bg-gray-100 hover:text-green-600"
+    [class.text-green-600]="current().upVote"
+    (click)="upvote()"
+  >
+    <fa-icon [icon]="faArrowUp"></fa-icon>
+  </button>
+
+  <span class="text-sm font-semibold text-gray-900">{{ current().voteCount }}</span>
+
+  <button
+    type="button"
+    aria-label="Downvote"
+    class="rounded p-2 hover:bg-gray-100 hover:text-red-600"
+    [class.text-red-600]="current().downVote"
+    (click)="downvote()"
+  >
+    <fa-icon [icon]="faArrowDown"></fa-icon>
+  </button>
+</div>

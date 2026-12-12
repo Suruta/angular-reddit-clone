@@ -1,21 +1,24 @@
 import { Component, inject } from '@angular/core';
 import { PostModel } from '../shared/post-model';
 import { Post } from '../shared/post';
+import { PostTile } from '../shared/post-tile/post-tile';
+import { SideBar } from '../shared/side-bar/side-bar';
+import { SubredditSideBar } from '../shared/subreddit-side-bar/subreddit-side-bar';
 
 @Component({
   selector: 'app-home',
-  imports: [],
+  imports: [PostTile, SideBar, SubredditSideBar],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
 export class Home {
   private postService = inject(Post);
 
-  posts$: Array<PostModel> = [];
+  posts: Array<PostModel> = [];
 
   constructor() {
     this.postService.getPosts().subscribe(post => {
-      this.posts$ = post;
+      this.posts = post;
     });
   }
 }

@@ -1,0 +1,52 @@
+<div class="container mx-auto px-4">
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-12">
+    <section class="rounded border border-gray-200 bg-white p-4 md:col-span-9">
+      <form [formGroup]="form" (ngSubmit)="createSubreddit()" class="space-y-3">
+        <h1 class="border-b border-gray-200 pb-2 text-lg font-bold">Create Subreddit</h1>
+
+        <input
+          type="text"
+          formControlName="title"
+          placeholder="Title"
+          class="w-full rounded border px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
+        />
+
+        <textarea
+          formControlName="description"
+          rows="5"
+          placeholder="Description"
+          class="w-full rounded border px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
+        ></textarea>
+
+        @if (errorMessage()) {
+          <p class="text-sm text-red-600">{{ errorMessage() }}</p>
+        }
+
+        <div class="flex justify-end gap-2">
+          <a
+            routerLink="/"
+            class="rounded border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+          >
+            Discard
+          </a>
+          <button
+            type="submit"
+            [disabled]="form.invalid || submitting()"
+            class="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Create
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="rounded border border-gray-200 bg-white p-4 md:col-span-3">
+      <h2 class="border-b border-gray-200 pb-2 font-bold">Posting to Spring Reddit</h2>
+      <ul class="divide-y divide-gray-200 text-sm text-gray-700">
+        <li class="py-2">Remember the human</li>
+        <li class="py-2">Behave like you would in real life</li>
+        <li class="py-2">Don't spam</li>
+      </ul>
+    </aside>
+  </div>
+</div>
