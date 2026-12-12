@@ -1,0 +1,10 @@
+<div class="reddit-body">
+  <div class="container mx-auto px-4">
+    <hr class="my-4" />
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-12">
+      <div class="md:col-span-9">
+        @for (post of posts$; track post.postId) {}
+      </div>
+    </div>
+  </div>
+</div>

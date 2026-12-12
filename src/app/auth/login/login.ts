@@ -1,8 +1,9 @@
 import { Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LoginReqPayload } from './login-req.payload';
 import { Auth } from '../shared/auth';
+import { ToastrService } from 'ngx-toastr';
 
 
 @Component({
@@ -12,16 +13,11 @@ import { Auth } from '../shared/auth';
   styleUrl: './login.css',
 })
 export class Login {
-  loginReqPayload: LoginReqPayload;
-
   private readonly fb = inject(FormBuilder);
-
-  constructor (private auth: Auth) {
-    this.loginReqPayload = {
-      username: "",
-      password: ""
-    };
-  }
+  private readonly auth = inject(Auth);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly toastr = inject(ToastrService);
 
   isError = false;
   registerSuccessMessage = '';
@@ -30,6 +26,15 @@ export class Login {
     username: ['', Validators.required],
     password: ['', Validators.required]
   });
+
+  constructor () {
+    if (this.route.snapshot.queryParamMap.get('registered') === 'true') {
+      this.toastr.success('Signup successful');
+      this.registerSuccessMessage = 
+        'Please check your inbox for the activation email.' + 
+        'Activate your account before you log in!';
+    }
+  }
 
   get username() { return this.loginForm.controls.username };
   get password() { return this.loginForm.controls.password };
@@ -40,12 +45,15 @@ export class Login {
       return;
     }
 
-    this.loginReqPayload.username = this.loginForm.get("username")?.value!;
-    this.loginReqPayload.password = this.loginForm.get("password")?.value!;
-
-    this.auth.login(this.loginReqPayload)
-      .subscribe(data => {
-        console.log("Login successful");
-      });
+    this.auth.login(this.loginForm.getRawValue()).subscribe({
+      next: () => {
+        this.isError = false;
+        this.toastr.success('Login succesful');
+        this.router.navigateByUrl('/');
+      },
+      error: () => {
+        this.isError = true;
+      }
+    });
   }
 }
