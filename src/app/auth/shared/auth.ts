@@ -44,6 +44,10 @@ export class Auth {
     SESSION_KEYS.forEach(key => this.storage.clear(key));
   }
 
+  isLoggedIn(): boolean {
+    return !!this.getToken() || this.hasRefreshToken();
+  }
+
   getToken(): string | null {
     return this.storage.retrieve('token');
   }
