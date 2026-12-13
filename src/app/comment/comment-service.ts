@@ -12,8 +12,8 @@ const API_URL = 'http://localhost:8080/api/v1/comments';
 export class CommentService {
   private readonly http = inject(HttpClient);
 
-  postComment(commentReqPayload: CommentReqPayload): Observable<any> {
-    return this.http.post<any>(`${API_URL}`, commentReqPayload);
+  postComment(commentReqPayload: CommentReqPayload): Observable<string> {
+    return this.http.post(`${API_URL}`, commentReqPayload, { responseType: 'text' });
   }
 
   getCommentsForPost(postId: number): Observable<CommentResPayload[]> {

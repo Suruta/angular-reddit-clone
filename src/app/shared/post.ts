@@ -5,7 +5,7 @@ import { Observable } from 'rxjs';
 import { PostModel } from './post-model';
 import { CreatePostPayload } from '../post/create-post/create-post-payload';
 
-const API_URL = 'http://localhost:8080/api/v1/posts/';
+const API_URL = 'http://localhost:8080/api/v1/posts';
 
 @Injectable({
   providedIn: 'root',
@@ -17,15 +17,15 @@ export class Post {
     return this.http.get<Array<PostModel>>(`${API_URL}`);
   }
 
-  createPost(postPayload: CreatePostPayload): Observable<any> {
-    return this.http.post(`${API_URL}`, postPayload);
+  createPost(postPayload: CreatePostPayload): Observable<string> {
+    return this.http.post(`${API_URL}`, postPayload, { responseType: 'text' });
   }
 
   getPost(postId: number): Observable<PostModel> {
-    return this.http.get<PostModel>(`${API_URL}` + postId);
+    return this.http.get<PostModel>(`${API_URL}/${postId}`);
   }
 
   getPostsByUser(name: string): Observable<PostModel[]> {
-    return this.http.get<PostModel[]>(`${API_URL}?username=` + name);
+    return this.http.get<PostModel[]>(`${API_URL}?username=${name}`);
   }
 }

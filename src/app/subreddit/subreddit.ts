@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { SubredditResPayload } from './subreddit-res';
 import { SubredditReqPayload } from './subreddit-req';
 
-const API_URL = 'http://localhost:8080/api/v1/subreddits/';
+const API_URL = 'http://localhost:8080/api/v1/subreddits';
 
 
 @Injectable({
@@ -17,7 +17,7 @@ export class Subreddit {
     return this.http.get<Array<SubredditResPayload>>(`${API_URL}`)
   }
 
-  createSubreddit(subredditReqPayload: SubredditReqPayload): Observable<SubredditResPayload> {
-    return this.http.post<SubredditResPayload>(`${API_URL}`, subredditReqPayload);
+  createSubreddit(subredditReqPayload: SubredditReqPayload): Observable<string> {
+    return this.http.post(`${API_URL}`, subredditReqPayload, { responseType: 'text' });
   }
 }
