@@ -7,7 +7,7 @@ import { LoginReqPayload } from '../login/login-req.payload';
 import { LoginResPayload } from '../login/login-res.payload';
 import { RefreshTokenReqPayload } from './refresh-token-req-payload';
 
-const API_URL = 'http://localhost:8080/api/v1/auth';
+const API_URL = 'http://localhost:9001/api/v1/auth';
 const SESSION_KEYS = ['username', 'token', 'refreshToken', 'expiresAt'];
 
 @Injectable({
