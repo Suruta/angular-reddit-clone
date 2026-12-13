@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { SubredditResPayload } from './subreddit-res';
 import { SubredditReqPayload } from './subreddit-req';
 
-const API_URL = 'http://localhost:8080/api/v1/subreddits';
+const API_URL = 'http://localhost:9002/api/v1/subreddits';
 
 
 @Injectable({
