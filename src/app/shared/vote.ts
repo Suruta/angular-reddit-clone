@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
 export class Vote {
   private readonly http = inject(HttpClient);
 
-  vote(votePayload: VotePayload): Observable<any> {
-    return this.http.post('http://localhost:8080/api/v1/votes', votePayload);
+  vote(votePayload: VotePayload): Observable<string> {
+    return this.http.post('http://localhost:8080/api/v1/votes', votePayload, { responseType: 'text' });
   }
 }

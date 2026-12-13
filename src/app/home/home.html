@@ -3,7 +3,10 @@
     <hr class="my-4" />
     <div class="grid grid-cols-1 gap-4 md:grid-cols-12">
       <div class="md:col-span-9">
-        <app-post-tile [posts]="posts"></app-post-tile>
+        @if (posts.error()) {
+          <p class="text-sm text-red-600">Could not load posts.</p>
+        }
+        <app-post-tile [posts]="posts.hasValue() ? posts.value() : []"></app-post-tile>
       </div>
       <div class="md:col-span-3">
         <app-side-bar></app-side-bar>
