@@ -1,6 +1,6 @@
 <div class="container mx-auto px-4">
   <p class="my-4 text-gray-700">
-    Welcome <b>{{ name }}</b>.<br />
+    Welcome <b>{{ name() }}</b>.<br />
     You have posted <b>{{ posts().length }}</b> time(s) and commented
     <b>{{ comments().length }}</b> time(s). You can check your post and comment history below.
   </p>
@@ -20,7 +20,7 @@
       @for (comment of comments(); track comment.commentId) {
         <li class="p-3">
           <div class="text-xs text-gray-500">
-            <a class="font-bold text-blue-600 hover:underline" [routerLink]="['/user', comment.username]">
+            <a class="font-bold text-blue-600 hover:underline" [routerLink]="['/user-profile', comment.username]">
               {{ comment.username }}
             </a>
           </div>

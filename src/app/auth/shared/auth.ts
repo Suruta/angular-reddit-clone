@@ -56,6 +56,10 @@ export class Auth {
     return !!this.storage.retrieve('refreshToken');
   }
 
+  getUsername(): string | null {
+    return this.storage.retrieve('username');
+  }
+
   private buildRefreshPayload(): RefreshTokenReqPayload {
     return {
       username: this.storage.retrieve('username'),

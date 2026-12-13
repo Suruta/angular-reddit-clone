@@ -11,7 +11,7 @@
               <span class="font-bold text-black">{{ p.subredditName }}</span>
               <span>
                 · Posted by
-                <a class="text-blue-600 hover:underline" [routerLink]="['/user', p.username]">
+                <a class="text-blue-600 hover:underline" [routerLink]="['/user-profile', p.username]">
                   {{ p.username }}
                 </a>
               </span>
@@ -50,7 +50,7 @@
               @for (comment of comments.value(); track $index) {
                 <li class="py-3">
                   <div class="text-xs text-gray-500">
-                    <a class="font-bold text-blue-600 hover:underline" [routerLink]="['/user', comment.username]">
+                    <a class="font-bold text-blue-600 hover:underline" [routerLink]="['/user-profile', comment.username]">
                       {{ comment.username }}
                     </a>
                     ·
