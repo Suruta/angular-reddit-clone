@@ -20,6 +20,6 @@ export class SubredditSideBar {
     initialValue: [] as SubredditResPayload[]
   });
 
-  readonly subreddits = computed(() => this.all().splice(0, MAX_VISIBLE));
+  readonly subreddits = computed(() => this.all().slice(0, MAX_VISIBLE));
   readonly displayViewAll = computed(() => this.all().length > MAX_VISIBLE);
 }

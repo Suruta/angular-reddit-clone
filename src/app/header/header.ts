@@ -14,9 +14,10 @@ export class Header {
   private router = inject(Router);
 
   faUser = faUser;
-  isLoggedIn = false;
-  username = '';
   menuOpen = false;
+
+  get isLoggedIn(): boolean { return this.authService.isLoggedIn(); }
+  get username(): string { return this.authService.getUsername() ?? ''; }
 
   toggleMenu() {
     this.menuOpen = !this.menuOpen;
@@ -27,12 +28,11 @@ export class Header {
   }
 
   goToUserProfile() {
-    this.router.navigateByUrl('/user-profile' + this.username);
+    this.router.navigate(['/user-profile', this.username]);
   }
 
   logout() {
     this.authService.logout();
-    this.isLoggedIn = false;
     this.router.navigateByUrl('');
   }
 }

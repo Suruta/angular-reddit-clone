@@ -41,7 +41,7 @@ export class Login {
 
   login() {
     if (this.loginForm.invalid) {
-      this.loginForm.markAsUntouched();
+      this.loginForm.markAllAsTouched();
       return;
     }
 
@@ -49,7 +49,8 @@ export class Login {
       next: () => {
         this.isError = false;
         this.toastr.success('Login succesful');
-        this.router.navigateByUrl('/');
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') ?? '/';
+        this.router.navigateByUrl(returnUrl);
       },
       error: () => {
         this.isError = true;

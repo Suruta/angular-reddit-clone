@@ -8,6 +8,8 @@ import { Post } from '../../shared/post';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { CommentService } from '../../comment/comment-service';
 import { CommentReqPayload } from '../../comment/comment-req';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
 
 @Component({
   selector: 'app-view-post',
@@ -19,18 +21,24 @@ import { CommentReqPayload } from '../../comment/comment-req';
 export class ViewPost {
   private readonly postService = inject(Post);
   private readonly commentService = inject(CommentService);
-  private readonly postId = Number(inject(ActivatedRoute).snapshot.paramMap.get('id'));
+
+  private readonly postId = toSignal(
+    inject(ActivatedRoute).paramMap.pipe(map(p => Number(p.get('id')))),
+    { requireSync: true }
+  );
 
   protected readonly submitting = signal(false);
   protected readonly errorMessage = signal('');
 
   protected readonly post = rxResource({
-    stream: () => this.postService.getPost(this.postId),
+    params: () => this.postId(),
+    stream: ({ params }) => this.postService.getPost(params),
   });
 
   protected readonly comments = rxResource({
-    stream: () => this.commentService.getCommentsForPost(this.postId),
-    defaultValue: []
+    params: () => this.postId(),
+    stream: ({ params }) => this.commentService.getCommentsForPost(params),
+
   });
 
   protected readonly form = new FormGroup({
@@ -40,7 +48,7 @@ export class ViewPost {
   protected postComment(): void {
     if (this.form.invalid) return;
 
-    const payload: CommentReqPayload = { text: this.form.getRawValue().text, postId: this.postId};
+    const payload: CommentReqPayload = { text: this.form.getRawValue().text, postId: this.postId()};
 
     this.submitting.set(true);
     this.errorMessage.set('');

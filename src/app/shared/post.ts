@@ -21,8 +21,8 @@ export class Post {
     return this.http.post(`${API_URL}`, postPayload);
   }
 
-  getPost(id: number): Observable<PostModel> {
-    return this.http.get<PostModel>(`${API_URL}` + id);
+  getPost(postId: number): Observable<PostModel> {
+    return this.http.get<PostModel>(`${API_URL}` + postId);
   }
 
   getPostsByUser(name: string): Observable<PostModel[]> {
